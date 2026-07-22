@@ -13,7 +13,7 @@ export async function GET(_req: NextRequest) {
 
     if (error) throw error;
 
-    const lowStock = (data ?? []).filter((p) => p.current_stock <= p.reorder_threshold);
+    const lowStock = ((data ?? []) as any[]).filter((p) => p.current_stock <= p.reorder_threshold);
     return NextResponse.json({ products: lowStock });
   } catch (err: any) {
     console.error("[GET /api/products/low-stock] error", err);

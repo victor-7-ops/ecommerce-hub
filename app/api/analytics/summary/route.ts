@@ -23,9 +23,9 @@ export async function GET(_req: NextRequest) {
 
     const { data: products } = await db.from("products").select("*");
 
-    const allOrders = orders ?? [];
-    const allItems = items ?? [];
-    const allProducts = products ?? [];
+    const allOrders: any[] = orders ?? [];
+    const allItems: any[] = items ?? [];
+    const allProducts: any[] = products ?? [];
 
     // Orders by platform
     const byPlatformMap = new Map<string, { name: string; displayName: string; color: string; count: number; revenue: number }>();

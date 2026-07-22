@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getServiceClient } from "@/lib/supabaseClient";
 
+export const dynamic = "force-dynamic";
+
 /**
  * GET /api/orders?platform=shopify&status=new&search=maria&page=1&pageSize=20
  */
